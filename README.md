@@ -26,6 +26,11 @@ As skills são **genéricas**: não citam projeto, cliente nem empresa. O que mu
   - [/documento-de-mudancas](#documento-de-mudancas)
   - [/publicar](#publicar)
   - [/atualizar-quadro](#atualizar-quadro)
+  - [/rodar-local](#rodar-local)
+  - [/responder-revisao](#responder-revisao)
+  - [/atualizar-branch](#atualizar-branch)
+  - [/registrar-decisoes](#registrar-decisoes)
+  - [/especificacao](#especificacao)
 - [Earshot](#earshot)
 - [Regras que valem em todas](#regras-que-valem-em-todas)
 - [Criar ou alterar uma skill](#criar-ou-alterar-uma-skill)
@@ -43,6 +48,7 @@ flowchart LR
     E -. usa .-> V["/revisao"]
     E -. usa .-> D["/documento-de-mudancas"]
     P -. usa .-> Q["/atualizar-quadro"]
+    R -. vira .-> S["/especificacao"]
 ```
 
 1. Depois da reunião, `/analisar-reuniao` transforma a transcrição em decisões, pedidos e tarefas.
@@ -63,6 +69,11 @@ flowchart LR
 | [`revisao`](revisao/SKILL.md) | Revisão de código com os padrões do projeto e as minhas regras de estilo, já corrigindo | O que revisar (vazio = diff não publicado) |
 | [`documento-de-mudancas`](documento-de-mudancas/SKILL.md) | Documento "o que mudou" para quem pediu (pedido, antes e depois, prints) e o PDF quando peço | Entrega ou data; `pdf` |
 | [`publicar`](publicar/SKILL.md) | Commit, push, comentário de entrega com prints em cada tarefa e tarefa concluída | Opcional: o que publicar |
+| [`rodar-local`](rodar-local/SKILL.md) | Sobe API, front e serviços de apoio com o banco de teste, cada um numa aba, e passa os endereços | Opcional: o que subir, banco ou usuário |
+| [`responder-revisao`](responder-revisao/SKILL.md) | Revisão de PR feita por outra pessoa: aplica, responde cada thread curto e junta as dúvidas | PR e o que fazer |
+| [`atualizar-branch`](atualizar-branch/SKILL.md) | Merge da principal, branch recriada depois de squash, renomear branch e PR | Branch(es) e a operação |
+| [`registrar-decisoes`](registrar-decisoes/SKILL.md) | Leva decisões para a especificação, o `CLAUDE.md` ou a memória e arruma a pasta de trabalho | Opcional: a decisão |
+| [`especificacao`](especificacao/SKILL.md) | Especificação funcional tela por tela, dúvidas com proposta e telas navegáveis num HTML | Módulo e fontes; `pauta` |
 | [`atualizar-quadro`](atualizar-quadro/SKILL.md) | Deixa o quadro (DevOps, GitHub, Jira) igual ao trabalho: itens que faltam, comentários com prints, estado e coluna, vínculos e descrição dos PRs | Opcional: ids, entrega ou "tudo" |
 
 ## Instalação
@@ -290,6 +301,88 @@ plano. No fim, uma tabela do que mudou no quadro.
 - Ajustes de uma reunião que ainda não estão no quadro → mostra o plano das histórias e tarefas e cria depois do ok.
 - Correção depois da entrega → comentário curto de ajuste na tarefa de origem, sem mudar o estado.
 - PR que mudou desde a última revisão → descrição atualizada com o que mudou e como testar.
+
+### /rodar-local
+
+Descobre no `CLAUDE.md` e nos guias como o app sobe, reaproveita o que já está no ar, sobe o resto (serviços
+de apoio → API → front), cada um numa aba do terminal, com o banco de teste (nunca o real, nunca mexendo no
+`.env`), confere que responde e passa os endereços.
+
+**Parâmetro:** opcional: o que subir, o banco ou o usuário de teste.
+
+```text
+/rodar-local
+/rodar-local só o front, apontando para a API de homologação
+/rodar-local com o banco de teste preparado para o usuário de teste do perfil de gestor
+```
+
+**Cenários**
+- Quer testar sozinho o que foi entregue → `/rodar-local` e abre os endereços.
+- Porta ocupada por algo que o agente não subiu → ele avisa e pergunta, sem matar nada.
+
+### /responder-revisao
+
+Lê todas as threads do PR, separa em aplicar, explicar, decidir e já feito, aplica o que é claro (e os casos
+iguais no resto do diff), verifica, prepara uma resposta curta por thread e junta as decisões numa lista com
+proposta. Publica só depois do seu ok, deixando as threads abertas para o revisor.
+
+**Parâmetro:** o PR (número ou link) e, se quiser, o que fazer.
+
+```text
+/responder-revisao PR 1234
+/responder-revisao https://dev.azure.com/org/projeto/_git/repo/pullrequest/1234 só as threads do front
+/responder-revisao PR 1234, aplique e responda, mas resolva as threads que forem só de estilo
+```
+
+**Cenários**
+- Revisor deixou 40 comentários → tudo classificado, o claro aplicado, você decide só o que é decisão.
+- Comentário que vira regra do projeto → também registrado no `CLAUDE.md`.
+
+### /atualizar-branch
+
+Merge da principal com os conflitos resolvidos e tudo verificado; branch filha recriada a partir da principal
+com `cherry-pick` quando a base entrou por squash (o `push --force-with-lease` só com o seu ok); branch e PR
+renomeados sem perder nada.
+
+**Parâmetro:** as branches e a operação.
+
+```text
+/atualizar-branch merge da main nas duas branches da entrega
+/atualizar-branch a base da feat/relatorios entrou por squash; recrie a partir da main
+/atualizar-branch renomeie feat/prototipo para releases/novo-modulo, com PR novo
+```
+
+**Cenários**
+- O PR ficou com conflito → merge da principal, verificação e push.
+- A branch-mãe entrou por squash → a filha recriada, o PR apontando para a principal.
+
+### /registrar-decisoes
+
+Junta o que foi decidido na sessão e escreve no lugar certo: especificação (produto), `CLAUDE.md` (padrão do
+projeto, trabalho em andamento) ou memória (preferências suas que valem em todo projeto), atualizando o que já
+existe. Também move documentos de entregas concluídas para a pasta de arquivo.
+
+**Parâmetro:** opcional: a decisão ou o que arrumar.
+
+```text
+/registrar-decisoes
+/registrar-decisoes daqui para frente, prints sempre com seta e rótulo no que mudou
+/registrar-decisoes mova os relatórios da entrega passada para o arquivo
+```
+
+### /especificacao
+
+Especificação funcional tela por tela (para que serve, o que mostra, ações, regras, estados, celular e
+desktop), com glossário, permissões, regras sem conexão, dúvidas no formato Hoje / Problema / Pergunta /
+Proposta / Resposta e, se pedido, as telas navegáveis num HTML. Um documento só como fonte da verdade.
+
+**Parâmetro:** o módulo e as fontes; `pauta` para só a lista de dúvidas.
+
+```text
+/especificacao do módulo de inspeções, a partir das reuniões desta semana e do sistema antigo
+/especificacao pauta das dúvidas em aberto, ordenadas pelo que bloqueia mais
+/especificacao atualize com as respostas da reunião de hoje e refaça as telas navegáveis
+```
 
 ## Earshot
 
