@@ -44,3 +44,10 @@ Só gere quando o usuário pedir. Converta o Markdown em HTML (com as imagens) e
 em modo headless (`--headless=new --no-pdf-header-footer --print-to-pdf=<arquivo>`), usando um perfil
 temporário (`--user-data-dir` numa pasta de rascunho) para não tocar no navegador do usuário. Apague o HTML
 intermediário, confira o tamanho do PDF e envie o arquivo ao usuário.
+
+## E-mail de envio
+
+Se o usuário pedir, escreva o rascunho de um e-mail curto para quem vai receber o documento: o que está indo,
+o que se espera da pessoa (por exemplo, testar e anotar o que precisa melhorar) e o prazo, se houver. Só o
+texto na resposta, pronto para copiar: **nunca** envie e-mail nem crie rascunho na caixa de correio sem
+pedido explícito.

@@ -25,6 +25,7 @@ As skills são **genéricas**: não citam projeto, cliente nem empresa. O que mu
   - [/revisao](#revisao)
   - [/documento-de-mudancas](#documento-de-mudancas)
   - [/publicar](#publicar)
+  - [/atualizar-quadro](#atualizar-quadro)
 - [Earshot](#earshot)
 - [Regras que valem em todas](#regras-que-valem-em-todas)
 - [Criar ou alterar uma skill](#criar-ou-alterar-uma-skill)
@@ -41,6 +42,7 @@ flowchart LR
     A --> OK
     E -. usa .-> V["/revisao"]
     E -. usa .-> D["/documento-de-mudancas"]
+    P -. usa .-> Q["/atualizar-quadro"]
 ```
 
 1. Depois da reunião, `/analisar-reuniao` transforma a transcrição em decisões, pedidos e tarefas.
@@ -61,6 +63,7 @@ flowchart LR
 | [`revisao`](revisao/SKILL.md) | Revisão de código com os padrões do projeto e as minhas regras de estilo, já corrigindo | O que revisar (vazio = diff não publicado) |
 | [`documento-de-mudancas`](documento-de-mudancas/SKILL.md) | Documento "o que mudou" para quem pediu (pedido, antes e depois, prints) e o PDF quando peço | Entrega ou data; `pdf` |
 | [`publicar`](publicar/SKILL.md) | Commit, push, comentário de entrega com prints em cada tarefa e tarefa concluída | Opcional: o que publicar |
+| [`atualizar-quadro`](atualizar-quadro/SKILL.md) | Deixa o quadro (DevOps, GitHub, Jira) igual ao trabalho: itens que faltam, comentários com prints, estado e coluna, vínculos e descrição dos PRs | Opcional: ids, entrega ou "tudo" |
 
 ## Instalação
 
@@ -99,7 +102,9 @@ esta, adaptada ao projeto:
 ## Entregas
 
 - Rastreador: Azure DevOps, organização `<org>`, projeto `<id>`; tarefas com a tag `<tag>`, filhas da
-  história da entrega. Comentário de entrega pelo SDK do `az` (script em `<caminho>`).
+  história da entrega. Comentário de entrega pelo SDK do `az` (script em `<caminho>`). Estrutura: feature → história por
+  entregável → tarefa por tema; área `<área>`, sprint atual, responsável `<pessoa>`; coluna de homologação
+  `<nome da coluna>`.
 - Testes no navegador: Chrome com o perfil `<perfil de teste>`, banco `<banco de teste>`
   (nunca o banco real). Subir o app: `<comando da API>` e `<comando do front>`.
 - Verificação: `npm run lint`, `npm run build`, `dotnet test`.
@@ -238,10 +243,11 @@ simples e só com a versão final (sem rodadas nem tentativas). Gera o PDF quand
 /documento-de-mudancas da entrega de hoje
 /documento-de-mudancas 18/12 pdf
 /documento-de-mudancas refaça só com a versão final, mostrando o pedido, o antes e o depois
+/documento-de-mudancas pdf e um e-mail curto para quem pediu, dizendo que é para testar e anotar o que precisa melhorar
 ```
 
 **Cenários**
-- Enviar para o cliente testar → documento + `pdf`; você escreve o e-mail (o agente não envia nada por você).
+- Enviar para quem pediu testar → documento + `pdf` + rascunho do e-mail; você envia (o agente nunca envia e-mail por você).
 - Mudou algo depois → rode de novo: ele reescreve o mesmo documento e troca os prints velhos.
 
 ### /publicar
@@ -261,6 +267,29 @@ parte ("pode fazer o commit"), faz só essa parte.
 **Cenários**
 - Respondeu "pode publicar" ao fim de uma `/entrega` → ele segue com este roteiro sozinho.
 - Ajuste depois da entrega → comentário curto de ajuste com o print novo, sem mudar o estado da tarefa.
+
+### /atualizar-quadro
+
+Compara o quadro com o trabalho feito e acerta a diferença: cria o que falta na estrutura **feature → história
+por entregável → tarefa por tema**, publica os comentários de entrega (pedido, como estava, feito, a confirmar,
+prints de antes e depois) e de ajuste, move tarefas para concluído (e a coluna do quadro, quando é outro
+campo), liga PRs e commits e atualiza a descrição dos PRs. Item novo que você não pediu aparece primeiro como
+plano. No fim, uma tabela do que mudou no quadro.
+
+**Parâmetro:** opcional: ids, a entrega ou "tudo". Vazio = tudo o que foi feito na conversa e ainda não está lá.
+
+```text
+/atualizar-quadro
+/atualizar-quadro tudo, inclusive a descrição dos dois PRs
+/atualizar-quadro as tarefas 101 a 110: comentário de entrega com os prints e Done
+/atualizar-quadro crie as histórias e tarefas para os ajustes da reunião de hoje
+```
+
+**Cenários**
+- "Pode fazer o commit e o push e atualizar tudo, inclusive as docs e o DevOps" → `/publicar` já chama esta skill.
+- Ajustes de uma reunião que ainda não estão no quadro → mostra o plano das histórias e tarefas e cria depois do ok.
+- Correção depois da entrega → comentário curto de ajuste na tarefa de origem, sem mudar o estado.
+- PR que mudou desde a última revisão → descrição atualizada com o que mudou e como testar.
 
 ## Earshot
 

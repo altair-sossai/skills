@@ -27,6 +27,8 @@ faça só essa parte. Responda em português, com textos curtos.
 
 ## 3. Comentários e tarefas
 
+Siga a skill `atualizar-quadro` (comentários, estado e coluna, vínculos com o PR e a descrição do PR). Em resumo:
+
 - Em cada tarefa: o comentário de entrega preparado (**Pedido**, **Como estava**, **Feito**, **A confirmar**,
   prints **Antes** e **Depois**, os hashes dos commits). Para um ajuste depois da entrega, um comentário
   curto só com o que mudou e o print novo.

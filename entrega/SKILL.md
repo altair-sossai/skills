@@ -26,8 +26,10 @@ com textos curtos. Toda sigla de negócio vem com o significado entre parêntese
   que dá para testar sozinho, nunca uma tarefa por linha do pedido.
 - Para cada tarefa: título curto, o pedido, como está hoje e o que será feito. O bastante para entender e
   testar, sem texto longo.
-- Crie as tarefas no rastreador do projeto (história/feature já existente, se houver) e guarde os ids.
-  Sem rastreador configurado, liste as tarefas na resposta e siga.
+- Crie as tarefas no rastreador do projeto, na estrutura da skill `atualizar-quadro` (feature → história por
+  entregável → tarefa por tema), com os campos iguais aos dos itens vizinhos, e guarde os ids. Se o pedido
+  não diz para criar, mostre o plano das tarefas antes. Sem rastreador configurado, liste as tarefas na
+  resposta e siga.
 
 ## 2. Prints de antes
 
