@@ -20,10 +20,12 @@ testes. A regra do projeto vence este roteiro.
 
 ## 2. Testar
 
+- Rode os testes unitários. Os de integração só com autorização: diga quais valeria rodar e pergunte no fim.
 - Suba o que faltar e confira que responde.
 - Clique como o usuário faria. Confira a tela e, quando importa, a resposta da API ou o que ficou guardado no aparelho.
 - Cuidado com o que mascara o teste: outra aba com o app aberto, cache do service worker, servidor que não percebeu a
   edição (`touch` nos arquivos).
+- Tire um print de cada cenário principal, como evidência de que funciona.
 - Anote cada cenário: ok, defeito ou ponto de atenção (correto pela regra, mas pode surpreender).
 
 ## 3. Corrigir
@@ -40,6 +42,6 @@ testes. A regra do projeto vence este roteiro.
 
 ## 5. Relatório e ok
 
-Curto: o que foi testado (celular, desktop, sem conexão), defeitos corrigidos, pontos a confirmar e as imagens novas.
+Curto: o que foi testado (celular, desktop, sem conexão), defeitos corrigidos, resultado dos testes unitários, pontos a confirmar e os prints.
 Diga também o que não deu para testar. Se houve correção, termine perguntando se até onde publicar; depois da resposta, siga a
 skill `publicar`.

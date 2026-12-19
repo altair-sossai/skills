@@ -27,6 +27,7 @@ O que esperar:
 - **Nada é publicado sem o seu ok:** commit, push, deploy e comentário no quadro esperam a sua resposta.
 - **Diga o ambiente:** "pode publicar até DEV". Se você não disser, ele pergunta. Para produção, só quando você citar
   produção.
+- **Testes:** unitários e navegador sempre, com prints; os de integração, só se você autorizar.
 - Dá para limitar o pedido na própria frase: "só o front", "não altere nada, só me diga", "só o commit e o push".
 
 ## O que pedir em cada situação
@@ -88,7 +89,7 @@ Vai só até onde você pedir. Para apagar branches e worktrees no fim, peça ta
 ```
 
 ### [/rodada-de-testes](rodada-de-testes/SKILL.md)
-Testa no navegador, corrige os defeitos e entrega um relatório. Sem nada na frente, testa o último desenvolvimento.
+Roda os testes unitários, testa no navegador com prints, corrige os defeitos e entrega um relatório. Sem nada na frente, testa o último desenvolvimento.
 
 ```text
 /rodada-de-testes
@@ -156,7 +157,7 @@ projeto, com os seus valores:
 - Quadro: <onde, como acessar, estrutura, campos obrigatórios>. Entregue = estado `<Done, Resolved...>`.
 - Git: branch nova a partir de `<main ou prod>`. Ambientes: `<branch → DEV>`, `<branch → produção>`; nunca `<caminho proibido>`.
 - Subir o app: `<comandos>`. Navegador e perfil de teste: `<qual>`. Banco de teste: `<qual>`.
-- Verificação: `<lint, build, testes>`, ou o que não rodar sem eu pedir.
+- Verificação: `<lint, build, testes unitários>`. Integração, só com o meu ok: `<comando>`.
 - Documentos: especificação, guia de testes e evidências em `<caminhos>`.
 ```
 

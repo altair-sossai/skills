@@ -35,7 +35,7 @@ Revise como um revisor exigente que conhece o projeto: o código deve parecer es
 - Corrija o que é claramente do padrão. O que é decisão (muda comportamento, mexe em código de outra pessoa, tem mais
   de um caminho bom) vai para a lista de perguntas.
 - Se o usuário pediu só a análise, ou o código é de outra pessoa, não mexa: liste os pontos.
-- Rode as verificações do projeto; se tocou numa tela, teste-a de novo. Repita até não sobrar nada.
+- Rode as verificações do projeto (testes de integração só com autorização); se tocou numa tela, teste-a de novo. Repita até não sobrar nada.
 
 ## 4. Resposta
 

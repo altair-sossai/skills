@@ -21,7 +21,7 @@ do projeto vence este roteiro.
 ## 2. Aplicar
 
 - Faça o grupo "aplicar" e procure o mesmo problema no resto do diff.
-- Rode as verificações do projeto e, se tocou em tela, teste no navegador.
+- Rode as verificações do projeto (testes de integração só com autorização) e, se tocou em tela, teste no navegador.
 - O que o revisor definiu como regra vai para o `CLAUDE.md` ou a memória do projeto.
 
 ## 3. Preparar e parar para o ok
