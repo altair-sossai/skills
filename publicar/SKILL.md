@@ -27,8 +27,10 @@ regra de produção acima.
 
 ## 2. Commit e push
 
-- Um commit por repositório, no padrão do `git log`, com os ids das tarefas.
-- Push e conferência de que local e remoto ficaram iguais. Guarde os hashes.
+- **Um commit por correção ou item da entrega**, em cada repositório, no padrão do `git log` e com o id da tarefa. Se duas
+  correções mexem nas mesmas linhas e não dá para separar, junte só essas e diga na mensagem.
+- Push só depois de todos os commits prontos e verificados.
+- Confira que local e remoto ficaram iguais. Guarde os hashes.
 
 ## 3. Ambiente (se foi pedido)
 
@@ -49,4 +51,4 @@ regra de produção acima.
 - Apague branches e worktrees da entrega só se foi pedido, e só as que já entraram no destino e não têm nada
   pendente.
 - Se o projeto mantém o registro do trabalho em andamento, atualize-o.
-- Responda em poucas linhas: hashes, ambiente e pipeline, tarefas e o que ficou pendente (ou que não ficou nada).
+- Responda em poucas linhas: commits (hash e o que é cada um), ambiente e pipeline, tarefas e o que ficou pendente (ou que não ficou nada).

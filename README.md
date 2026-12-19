@@ -80,7 +80,7 @@ Se o ajuste vier como pergunta, ela responde com uma sugestão e espera o sim.
 ```
 
 ### [/publicar](publicar/SKILL.md)
-Vai só até onde você pedir. Para apagar branches e worktrees no fim, peça também.
+Vai só até onde você pedir, com um commit por correção. Para apagar branches e worktrees no fim, peça também.
 
 ```text
 /publicar só o commit e o push
