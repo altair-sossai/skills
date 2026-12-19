@@ -23,8 +23,10 @@ Abra o agente na pasta do projeto e peça de um destes dois jeitos:
 
 O que esperar:
 
-- A skill vai até o fim **sem parar a cada etapa** e só então mostra o resultado e pergunta se pode publicar.
-- **Nada é publicado sem o seu ok:** commit, push, deploy e comentário no quadro esperam o "pode publicar".
+- A skill vai até o fim **sem parar a cada etapa** e só então mostra o resultado e pergunta até onde publicar.
+- **Nada é publicado sem o seu ok:** commit, push, deploy e comentário no quadro esperam a sua resposta.
+- **Diga o ambiente:** "pode publicar até DEV". Se você não disser, ele pergunta. Para produção, só quando você citar
+  produção.
 - Dá para limitar o pedido na própria frase: "só o front", "não altere nada, só me diga", "só o commit e o push".
 
 ## O que pedir em cada situação
@@ -37,8 +39,8 @@ O que esperar:
 | Garantir que nada quebrou | `/rodada-de-testes` |
 | Revisar o código antes do PR | `/revisao` |
 | Tratar os comentários que fizeram no meu PR | `/responder-revisao PR 1234` |
-| Subir o que aprovei | `pode publicar` ou `/publicar` |
-| Colocar num ambiente e saber quando estiver no ar | `/publicar até DEV` |
+| Só guardar o que aprovei | `pode fazer o commit e o push` |
+| Colocar num ambiente e saber quando estiver no ar | `/publicar até DEV` ou `/publicar em produção` |
 | Acertar os cards | `/atualizar-quadro` |
 | Mandar ao cliente o que mudou | `/documento-de-mudancas pdf e um e-mail curto` |
 
@@ -48,7 +50,7 @@ O que esperar:
 flowchart LR
     R["/analyze-meeting"] --> E["/entrega"]
     E --> OK{"meu ok"}
-    OK -->|sim| P["/publicar"]
+    OK -->|até DEV ou produção| P["/publicar"]
     OK -->|ajuste| E
     P --> T["/rodada-de-testes"]
     T --> D["/documento-de-mudancas"]
@@ -152,7 +154,7 @@ projeto, com os seus valores:
 ## Entregas
 
 - Quadro: <onde, como acessar, estrutura, campos obrigatórios>. Entregue = estado `<Done, Resolved...>`.
-- Git: trabalhar na branch `<qual>`. Ambientes: `<branch → DEV>`, `<branch → produção>`; nunca `<caminho proibido>`.
+- Git: branch nova a partir de `<main ou prod>`. Ambientes: `<branch → DEV>`, `<branch → produção>`; nunca `<caminho proibido>`.
 - Subir o app: `<comandos>`. Navegador e perfil de teste: `<qual>`. Banco de teste: `<qual>`.
 - Verificação: `<lint, build, testes>`, ou o que não rodar sem eu pedir.
 - Documentos: especificação, guia de testes e evidências em `<caminhos>`.

@@ -10,7 +10,7 @@ Pedido: $ARGUMENTS
 
 Siga as etapas na ordem, sem parar para pedir ok entre elas, até a etapa 8. Antes, leia no `CLAUDE.md` e na memória
 do projeto: quadro, navegador e perfil de teste, como subir o app, comandos de verificação, onde ficam documentos e
-evidências. **O que estiver lá vence este roteiro** (por exemplo, não rodar a suíte de testes ou não criar branch).
+evidências. **O que estiver lá vence este roteiro** (por exemplo, trabalhar direto na principal).
 Se faltar algo essencial, pergunte uma vez, tudo junto.
 
 ## Ajuste pequeno
@@ -39,6 +39,7 @@ perder as alterações. Mudança só de back-end não leva print.
 
 ## 3. Desenvolver e verificar
 
+- Parta da branch de produção atualizada (`main` ou `prod`), numa branch nova, a menos que o trabalho já tenha a sua.
 - Desenvolva no padrão do projeto, com teste automatizado para regra nova ou alterada, se o projeto os usa.
 - Rode os comandos de verificação do projeto (tipos, lint, testes, build, traduções). Tudo verde antes de seguir.
 
@@ -73,5 +74,5 @@ Mesmas telas e tamanhos do antes. Marque o que mudou (círculo ou seta, com um r
 Mostre, em poucas linhas: o que foi feito por tarefa e o que ficou para confirmar; o que foi testado e os defeitos
 corrigidos; os prints (envie as imagens); os arquivos alterados em cada repositório.
 
-Termine com uma única pergunta: publicar? Diga o que isso inclui (commit, push, ambiente, quadro). Depois do ok,
-siga a skill `publicar`.
+Termine com uma única pergunta: publicar até onde? Dê as opções do
+projeto (só commit e push, DEV, produção) e diga se inclui o quadro. Depois da resposta, siga a skill `publicar`.

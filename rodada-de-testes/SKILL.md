@@ -41,5 +41,5 @@ testes. A regra do projeto vence este roteiro.
 ## 5. Relatório e ok
 
 Curto: o que foi testado (celular, desktop, sem conexão), defeitos corrigidos, pontos a confirmar e as imagens novas.
-Diga também o que não deu para testar. Se houve correção, termine perguntando se pode publicar; depois do sim, siga a
+Diga também o que não deu para testar. Se houve correção, termine perguntando se até onde publicar; depois da resposta, siga a
 skill `publicar`.

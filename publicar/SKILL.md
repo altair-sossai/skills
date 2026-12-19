@@ -8,15 +8,21 @@ argument-hint: '<opcional: o que publicar e até onde - push, DEV, produção>'
 
 Pedido: $ARGUMENTS
 
-Faça só até onde o usuário aprovou: "commit e push" termina no push; "envie para DEV" ou "publique" inclui o ambiente.
-Se não der para saber o ambiente, pergunte. **O fluxo de branches e os estados do quadro são os do projeto**
-(`CLAUDE.md` e memória) e vencem este roteiro.
+Faça só até onde o usuário aprovou: "commit e push" termina no push; "envie para DEV" termina em DEV.
+
+**Ambiente:** se o usuário não disse qual ("pode publicar"), pergunte antes de começar, uma vez só, com as opções do
+projeto e a lista do que vai em cada repositório. **Produção só quando ele citar produção.** Se o push na branch pedida
+já publica em produção, avise e pergunte também. Depois da resposta, siga até o fim sem perguntar de novo.
+
+**O fluxo de branches e os estados do quadro são os do projeto** (`CLAUDE.md` e memória) e vencem este roteiro, menos na
+regra de produção acima.
 
 ## 1. Conferir
 
 - Em cada repositório: a branch em que o projeto manda trabalhar, `git status` e o diff. O usuário pode ter
   alterações próprias na mesma pasta: só entram os arquivos da entrega; na dúvida, pergunte.
-- Se o projeto não diz que se trabalha direto na principal, não faça commit nela.
+- Commit na branch de trabalho, criada a partir da de produção (`main` ou `prod`). Direto na principal, só se o projeto
+  trabalha assim.
 - Se o pedido condiciona ("se estiver tudo ok"), faça antes a revisão ou os testes pedidos e pare se algo falhar.
 
 ## 2. Commit e push
@@ -28,7 +34,6 @@ Se não der para saber o ambiente, pergunte. **O fluxo de branches e os estados 
 
 - Leve pelo caminho do projeto: merge na branch do ambiente ou PR. Respeite os caminhos proibidos (por exemplo,
   nunca DEV → produção). Sem caminho registrado, pergunte antes do merge.
-- Produção só com aprovação que cite produção, ou a branch que publica nela.
 - Espere a pipeline de cada repositório terminar. Se falhar, leia o log e diga a causa; a correção que for da própria
   entrega pode ser feita e reenviada, o resto vira pergunta.
 - Com a pipeline verde, confira no ambiente que a versão nova está no ar (a tela ou a API que mudou), sem alterar
