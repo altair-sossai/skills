@@ -1,45 +1,47 @@
 ---
 name: publicar
-description: 'Publica uma entrega já aprovada pelo usuário - commit e push nas branches, comentário de entrega com prints em cada tarefa do rastreador e tarefa concluída, conferindo cada passo. Use quando o usuário digitar /publicar ou responder "pode publicar", "pode fazer" a uma pergunta sua sobre commit, push ou comentários.'
-argument-hint: '<opcional: o que publicar, se não for a última entrega>'
+description: 'Publica uma entrega já aprovada - commit, push, merge para o ambiente pedido (DEV, main, produção), espera da pipeline, quadro atualizado e limpeza de branches - conferindo cada passo. Use quando o usuário digitar /publicar, pedir "commit e push", "envie para DEV", "publique e me avise quando estiver no ar", ou responder "pode publicar" a uma pergunta sua.'
+argument-hint: '<opcional: o que publicar e até onde - push, DEV, produção>'
 ---
 
-# Publicar a entrega
+# Publicar
 
 Pedido: $ARGUMENTS
 
-Só publique o que o usuário aprovou na conversa. Se ele aprovou só parte (por exemplo, só o commit),
-faça só essa parte. Responda em português, com textos curtos.
+Faça só até onde o usuário aprovou: "commit e push" termina no push; "envie para DEV" ou "publique" inclui o ambiente.
+Se não der para saber o ambiente, pergunte. **O fluxo de branches e os estados do quadro são os do projeto**
+(`CLAUDE.md` e memória) e vencem este roteiro.
 
-## 1. Conferir antes
+## 1. Conferir
 
-- Em cada repositório: branch atual (a da entrega, nunca a principal), `git status` e o diff. Só entram os
-  arquivos da entrega; nada de arquivos de rascunho, segredos, `.env`, transcrições ou prints pessoais.
-- Os prints que vão para os comentários são os que o usuário revisou.
+- Em cada repositório: a branch em que o projeto manda trabalhar, `git status` e o diff. O usuário pode ter
+  alterações próprias na mesma pasta: só entram os arquivos da entrega; na dúvida, pergunte.
+- Se o projeto não diz que se trabalha direto na principal, não faça commit nela.
+- Se o pedido condiciona ("se estiver tudo ok"), faça antes a revisão ou os testes pedidos e pare se algo falhar.
 
 ## 2. Commit e push
 
-- Um commit por repositório, com a mensagem no padrão dos commits anteriores (veja o `git log`): o que mudou
-  e os ids das tarefas.
-- **Sem** coautor, `Co-Authored-By` ou qualquer atribuição.
-- Push para a branch remota da entrega. Confira que local e remoto ficaram iguais e guarde os hashes.
-- Se houver PR aberto, veja se a descrição precisa mencionar o que mudou (atualize só se o usuário aprovou).
+- Um commit por repositório, no padrão do `git log`, com os ids das tarefas.
+- Push e conferência de que local e remoto ficaram iguais. Guarde os hashes.
 
-## 3. Comentários e tarefas
+## 3. Ambiente (se foi pedido)
 
-Siga a skill `atualizar-quadro` (comentários, estado e coluna, vínculos com o PR e a descrição do PR). Em resumo:
+- Leve pelo caminho do projeto: merge na branch do ambiente ou PR. Respeite os caminhos proibidos (por exemplo,
+  nunca DEV → produção). Sem caminho registrado, pergunte antes do merge.
+- Produção só com aprovação que cite produção, ou a branch que publica nela.
+- Espere a pipeline de cada repositório terminar. Se falhar, leia o log e diga a causa; a correção que for da própria
+  entrega pode ser feita e reenviada, o resto vira pergunta.
+- Com a pipeline verde, confira no ambiente que a versão nova está no ar (a tela ou a API que mudou), sem alterar
+  dados. Só então diga que está publicado.
 
-- Em cada tarefa: o comentário de entrega preparado (**Pedido**, **Como estava**, **Feito**, **A confirmar**,
-  prints **Antes** e **Depois**, os hashes dos commits). Para um ajuste depois da entrega, um comentário
-  curto só com o que mudou e o print novo.
-- Envie as imagens como anexos do rastreador e confira que o anexo enviado é igual ao arquivo local.
-- Acentos: se a ferramenta do rastreador estraga a codificação, mande o texto com entidades HTML ou escapes
-  em ASCII e leia o comentário de volta para conferir.
-- Mude o estado para concluído quando a entrega for a da tarefa (não em comentários de ajuste).
+## 4. Quadro e PR
 
-## 4. Registrar e responder
+- Se o ok incluiu o quadro, siga a skill `atualizar-quadro`: comentário de entrega, estado, vínculos e descrição do
+  PR. Os prints são os que o usuário revisou.
 
-- Atualize a nota de trabalho em andamento do `CLAUDE.md` ou a memória com os hashes e o que foi publicado,
-  se o projeto mantém esse registro.
-- Responda em poucas linhas: hashes por repositório, ids dos comentários, estado das tarefas e o que ficou
-  para depois.
+## 5. Limpar e responder
+
+- Apague branches e worktrees da entrega só se foi pedido, e só as que já entraram no destino e não têm nada
+  pendente.
+- Se o projeto mantém o registro do trabalho em andamento, atualize-o.
+- Responda em poucas linhas: hashes, ambiente e pipeline, tarefas e o que ficou pendente (ou que não ficou nada).

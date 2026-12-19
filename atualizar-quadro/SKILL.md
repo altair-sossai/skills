@@ -1,6 +1,6 @@
 ---
 name: atualizar-quadro
-description: 'Deixa o quadro de tarefas (Azure DevOps, GitHub Projects, Jira...) igual ao trabalho feito - cria o que falta na estrutura feature, história e tarefa, comenta a entrega com prints, ajusta estado e coluna, liga commits e PRs e atualiza a descrição dos PRs. Use quando o usuário digitar /atualizar-quadro ou pedir "atualize o DevOps", "atualize o board", "atualize tudo, inclusive o DevOps".'
+description: 'Deixa o quadro de tarefas (Azure DevOps, GitHub Projects, Jira...) igual ao trabalho feito - cria o que falta na estrutura feature, história e tarefa, comenta a entrega com prints, ajusta estado e coluna, liga commits e PRs e atualiza a descrição dos PRs. Use quando o usuário digitar /atualizar-quadro ou pedir "atualize o DevOps", "atualize o card", "atualize tudo, inclusive o DevOps".'
 argument-hint: '<opcional: o que atualizar - ids, entrega, "tudo">'
 ---
 
@@ -8,52 +8,41 @@ argument-hint: '<opcional: o que atualizar - ids, entrega, "tudo">'
 
 Pedido: $ARGUMENTS (vazio ou "tudo" = tudo o que foi feito nesta conversa e ainda não está no quadro).
 
-Responda em português. Textos do quadro **curtos**: o bastante para quem pediu abrir, entender o que foi
-feito e testar; sem contexto longo nem justificativa.
+Textos **curtos**: o bastante para quem pediu abrir, entender o que foi feito e testar.
 
-## 1. Ler o estado
+## 1. Comparar
 
-- Leia no `CLAUDE.md` do projeto e na memória: qual rastreador, como acessar (CLI, SDK, script), a estrutura
-  combinada, campos obrigatórios (área, sprint, tags, responsável), o nome das colunas e o que cada estado
-  significa.
-- Leia no quadro os itens envolvidos (feature, histórias, tarefas, PRs) e compare com o trabalho feito:
-  commits, PRs, documentos, prints e o que foi combinado na conversa.
-- Monte a lista do que muda: itens a criar, comentários a publicar, estados e colunas a mudar, vínculos e
-  descrições de PR a atualizar.
+- Leia no `CLAUDE.md` e na memória do projeto: como acessar o quadro, a estrutura, os campos obrigatórios, as colunas
+  e o que cada estado significa. **A regra do projeto vence este roteiro.**
+- Leia os itens envolvidos (feature, histórias, tarefas, PRs) e compare com commits, documentos, prints e o que foi
+  combinado. Monte a lista do que muda.
 
 ## 2. Estrutura
 
-- **Feature** = o projeto ou módulo; **história** = um entregável que dá para testar; **tarefa** = um tema
-  (uma tela, um conjunto de ajustes do mesmo assunto). Nada de uma tarefa por microajuste nem história vaga
-  ("fazer o módulo").
-- Ajuste novo que não cabe em nenhuma tarefa vira tarefa na história do tema; assunto novo pede história nova.
-- **Itens novos:** se o usuário não pediu para criar, mostre o plano (títulos e onde entram) e espere o ok.
-- Preencha os campos combinados (área, sprint, tags, responsável) iguais aos dos itens vizinhos.
+- **Feature** = projeto ou módulo; **história** = um entregável que dá para testar; **tarefa** = um tema. Nada de uma
+  tarefa por microajuste nem história vaga ("fazer o módulo").
+- Ajuste que não cabe em nenhuma tarefa vira tarefa na história do tema; assunto novo pede história nova.
+- Título curto, o pedido, como está hoje e o que será feito. Campos iguais aos dos itens vizinhos.
+- Se o usuário não pediu para criar, mostre o plano e espere o ok.
 
 ## 3. Comentários
 
-- **Entrega** (um por tarefa): **Pedido**, **Como estava**, **Feito**, **A confirmar** (o que depende de outra
-  pessoa ou foi feito pela melhor leitura), prints **Antes** e **Depois** (anotados, só a aplicação, só dados de
-  teste) e os commits.
-- **Ajuste depois da entrega:** comentário curto só com o que mudou, o print novo e o commit.
-- **Dúvidas:** uma lista curta, cada uma com a proposta, para a pessoa responder sim ou não.
-- Imagens como anexo do rastreador, conferindo que o anexo enviado é igual ao arquivo local.
-- Acentos: se a ferramenta estraga a codificação, mande entidades HTML ou escapes ASCII e leia de volta.
+- **Entrega** (um por tarefa): **Pedido**, **Como estava**, **Feito**, **A confirmar** (se houver), prints **Antes** e
+  **Depois** e os commits.
+- **Ajuste depois da entrega:** só o que mudou, o print novo e o commit.
+- **Dúvidas:** lista curta, cada uma com a proposta, para a pessoa responder sim ou não.
+- Imagens como anexo, conferindo que o enviado é igual ao arquivo local.
+- Se a ferramenta estraga os acentos, mande entidades HTML ou escapes ASCII.
 
 ## 4. Estado, coluna e vínculos
 
-- Tarefa testada e comentada → concluída. A história e a feature ficam como estão, a menos que o combinado
-  diga outra coisa (por exemplo, mover a história para a coluna de homologação quando todas as tarefas
-  terminam). Coluna do quadro e estado do item podem ser campos diferentes: mude os dois quando for o caso.
-- Ligue os itens aos PRs e commits, se o rastreador permite.
-- **Descrição do PR:** atualize com o que mudou desde a última versão (o que foi feito, como testar, dúvidas
-  em aberto), curta. Threads de revisão respondidas ficam abertas para o revisor fechar, a menos que o
-  combinado seja resolver.
+- Tarefa testada e comentada vai para o estado de entregue **do projeto** (pode ser Done, Resolved...); na dúvida sobre
+  qual é, pergunte. Ajuste não muda o estado. História e feature ficam como estão, salvo combinado.
+- Coluna e estado podem ser campos diferentes: mude os dois quando for o caso.
+- Ligue os itens aos PRs e commits. Atualize a descrição do PR com o que mudou e como testar.
 
 ## 5. Publicar e conferir
 
-- Mostre a lista do que vai mudar no quadro e espere o ok, a menos que o pedido já autorize ("pode publicar",
-  "atualize o DevOps").
-- Publique e leia de volta cada item alterado (comentário, estado, coluna, descrição).
-- Responda com uma tabela curta: item, o que mudou, link ou id. Registre no `CLAUDE.md` ou na memória o que
-  o projeto costuma registrar (ids, comentários, estado).
+- Mostre a lista e espere o ok, a menos que o pedido já autorize ("atualize o DevOps", "pode publicar").
+- Leia de volta cada item alterado (texto, acentos, imagens, estado).
+- Responda com uma tabela curta: item, o que mudou, link.
